@@ -162,7 +162,7 @@ O que acontece:
 ### Fixar uma conta
 
 ```bash
-agy-conta trabalho -p "..." --model gemini-3.8-flash-high --add-dir ~/meu-projeto
+agy-conta trabalho -p "..." --model gemini-4-hydrogen-high --add-dir ~/meu-projeto
 ```
 
 ### Rodar várias ao mesmo tempo
@@ -184,7 +184,7 @@ Tudo por variável de ambiente, nada obrigatório.
 | Variável | Padrão | Para quê |
 |---|---|---|
 | `AGY_CONTAS` | `principal` mais toda pasta `~/agy-*` | Lista e ordem das contas, separadas por espaço. Ex: `"principal trabalho"` |
-| `AGY_MODELO` | `gemini-3.8-flash-high` | Modelo usado quando o pedido não traz `--model` |
+| `AGY_MODELO` | `gemini-4-hydrogen-high` | Modelo usado quando o pedido não traz `--model` |
 | `AGY_RODAR_ESTADO` | `~/.cache/agy-rodar/proxima` | Onde fica guardada a próxima conta do revezamento |
 | `AGY_CONTA_BIN` | `agy-conta` do PATH | Outro executável no lugar do `agy-conta.sh` (o teste usa isso) |
 

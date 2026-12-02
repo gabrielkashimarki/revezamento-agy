@@ -4,7 +4,7 @@
 # Uso: agy-rodar.sh -p "<pedido>" --add-dir <repo> [outros argumentos do agy]
 #
 # - Contas: AGY_CONTAS="principal conta2 conta3"; sem a variável, usa "principal" mais as pastas ~/agy-*.
-# - Modelo: AGY_MODELO (padrão gemini-3.8-flash-high), a não ser que os argumentos já tragam --model.
+# - Modelo: AGY_MODELO (padrão gemini-4-hydrogen-high), a não ser que os argumentos já tragam --model.
 #   Conta que não lista o modelo em "models" é pulada (com id inválido o agy só imprime a lista e sai).
 # - Cota: se a saída tiver "Individual quota reached", tenta a próxima conta. O pedido ganha um aviso
 #   de retomada, porque a conta anterior pode ter deixado alterações pela metade no disco.
@@ -14,7 +14,7 @@
 # Saída: código do agy; 75 quando todas as contas estão sem cota ou sem o modelo.
 set -uo pipefail
 
-MODELO=${AGY_MODELO:-gemini-3.8-flash-high}
+MODELO=${AGY_MODELO:-gemini-4-hydrogen-high}
 AVISO_COTA="Individual quota reached"
 RETOMADA="(Retomada: a execução anterior parou por falta de cota em outra conta. Antes de começar, confira git status e git diff; continue de onde parou, sem refazer o que já está feito.)"
 

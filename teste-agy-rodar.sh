@@ -10,7 +10,7 @@ cat > "$tmp/agy-conta" <<'EOF'
 conta=$1; shift
 if [ "${1:-}" = models ]; then
   echo "Fetching available models..."
-  [ "$conta" = semmodelo ] || printf 'gemini-3.8-flash-high\tGemini 3.8 Flash (High)\n'
+  [ "$conta" = semmodelo ] || printf 'gemini-4-hydrogen-high\tGemini 4 Hydrogen (High)\n'
   printf 'gpt-oss-120b-medium\tGPT-OSS 120B (Medium)\n'
   exit 0
 fi
@@ -31,7 +31,7 @@ rm -f "$tmp/estado"
 s=$(roda "semmodelo boa") || falha "modelo: saiu com erro"
 case $s in *"conta=boa"*) ;; *) falha "modelo: não pulou a conta sem o modelo: $s" ;; esac
 case $s in *Retomada*) falha "modelo: pôs aviso de retomada sem ter havido cota" ;; esac
-case $s in *"--model gemini-3.8-flash-high"*) ;; *) falha "modelo padrão não foi passado: $s" ;; esac
+case $s in *"--model gemini-4-hydrogen-high"*) ;; *) falha "modelo padrão não foi passado: $s" ;; esac
 
 rm -f "$tmp/estado"
 set +e; roda "semcota semcota2" >/dev/null; codigo=$?; set -e
